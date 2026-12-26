@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 import os
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 load_dotenv()
 
@@ -27,6 +28,7 @@ Born in 1957 to Dhirubhai Ambani, the founder of Reliance Industries, and Kokila
     )
 
     llm = ChatOpenAI(model_name="gpt-5.4-mini", temperature=0.2)
+    #llm = ChatOllama(model="gemma3:270m", temperature=0.2)
     chain = summary_prompt | llm
    # chain = llm.invoke(summary_prompt.format(information=information))
 
