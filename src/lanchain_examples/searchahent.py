@@ -7,8 +7,18 @@ from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from ollama import Tool
 from langchain_tavily import TavilySearch
+from pydantic import BaseModel, Field
 
-load_dotenv() 
+load_dotenv()
+
+class source(BaseModel):
+    """Scheme for the source used by agent"""
+    url: str=Field(description="Source URL")
+
+class agentResponse(BaseModel):
+    """Scheme for the agent response"""
+    answer: str=Field(description="Agent answer")
+    sources: list[source]=Field(default_factory=list, description="Sources")
 
 @tool
 def search(query: str):
@@ -33,7 +43,7 @@ agent = create_agent(model=llm, tools=tools,
         "You are a research assistant. Always use the search tool "
         "for facts about people, news, weather or current events. "
         "Do not answer these from memory."
-    ),)
+    ),response_format=agentResponse)
 
 
 def main():
